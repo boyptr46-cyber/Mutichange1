@@ -1,7 +1,7 @@
 {
-  "name": "profile-manager-v2",
+  "name": "manager-v1",
   "version": "2.1.0",
-  "description": "Profile Manager Versi 2 (Profil Versi 2): profil browser terisolasi + fingerprint + proxy + macro signup",
+  "description": "Manager v1: profil browser terisolasi + fingerprint + proxy + macro signup",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
