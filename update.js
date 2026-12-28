@@ -1,4 +1,4 @@
-// Auto-updater dari GitHub (boyptr46-cyber/profile-manager-system-v2 branch main).
+// Auto-updater dari GitHub (boyptr46-cyber/Mutichange1 branch main).
 // Dipanggil oleh run.bat sebelum menjalankan server.
 // RENOVASI v2: update TIDAK lagi diterapkan otomatis. Bila ada versi baru, updater
 // meminta konfirmasi eksplisit di konsol (ketik "y"). Sebelum menerapkan, versi lama
@@ -12,7 +12,7 @@ const os = require('os');
 const readline = require('readline');
 const { execSync, spawnSync, spawn } = require('child_process');
 
-const REPO = 'boyptr46-cyber/profile-manager-system-v2';
+const REPO = 'boyptr46-cyber/Mutichange1';
 const BRANCH = 'main';
 const ROOT = __dirname;
 const DATA_DIR = path.join(ROOT, 'data');
@@ -121,7 +121,7 @@ function rollback() {
 async function updateViaZip() {
   const apiUrl = `https://api.github.com/repos/${REPO}/commits/${BRANCH}`;
   const r = await fetch(apiUrl, {
-    headers: { 'User-Agent': 'profile-manager-updater', Accept: 'application/vnd.github+json' },
+    headers: { 'User-Agent': 'manager-v1-updater', Accept: 'application/vnd.github+json' },
     signal: AbortSignal.timeout(8000),
   });
   if (!r.ok) throw new Error(`GitHub API HTTP ${r.status}`);
@@ -144,7 +144,7 @@ async function updateViaZip() {
   if (!/^[0-9a-f]{40}$/i.test(latestSha)) throw new Error('Commit SHA tidak valid');
   const zipUrl = `https://github.com/${REPO}/archive/${latestSha}.zip`;
   const zr = await fetch(zipUrl, {
-    headers: { 'User-Agent': 'profile-manager-updater' },
+    headers: { 'User-Agent': 'manager-v1-updater' },
     signal: AbortSignal.timeout(30000),
   });
   if (!zr.ok) throw new Error(`Gagal mengunduh arsip (HTTP ${zr.status})`);
