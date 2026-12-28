@@ -1,6 +1,6 @@
 {
   "name": "manager-v1",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "description": "Manager v1: profil browser terisolasi + fingerprint + proxy + macro signup",
   "main": "server.js",
   "scripts": {
@@ -13,6 +13,7 @@
   "dependencies": {
     "adm-zip": "^0.5.16",
     "express": "^5.3.0",
-    "playwright": "^1.65.2"
+    "playwright": "^1.65.2",
+    "proxy-chain": "^3.0.3"
   }
 }
