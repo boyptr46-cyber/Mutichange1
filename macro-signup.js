@@ -21,6 +21,12 @@ async function signupOne(account) {
   const page = context.pages()[0] || await context.newPage();
   await page.goto(SIGNUP_URL, { waitUntil: 'domcontentloaded' });
   await page.waitForTimeout(2000);
+    // Centang verifikasi human (Cloudflare) bila muncul
+    const human = page.getByText('Verify you are human').first();
+    if (await human.isVisible().catch(() => false)) {
+      await human.click().catch(() => {});
+      await page.waitForTimeout(4000);
+    }
   await page.fill("input[placeholder*='first name' i], input[placeholder*='Nama depan' i]", account.firstName);
   if (account.lastName) {
     await page.fill("input[placeholder*='last name' i], input[placeholder*='Nama belakang' i]", account.lastName);
