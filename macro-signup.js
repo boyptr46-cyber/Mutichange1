@@ -15,8 +15,10 @@ function parseList(text) {
   }).filter(a => a.firstName && a.email);
 }
 
-async function signupOne(account) {
-  const profileDir = path.join(__dirname, 'profiles', `${account.firstName}-${account.lastName || ''}`.replace(/[^a-z0-9-]/gi, '-'));
+async function signupOne(account, profileId) {
+  const profileDir = profileId
+    ? path.join(__dirname, 'profiles', String(profileId).replace(/[^a-z0-9-]/gi, '-'))
+    : path.join(__dirname, 'profiles', `${account.firstName}-${account.lastName || ''}`.replace(/[^a-z0-9-]/gi, '-'));
   const context = await chromium.launchPersistentContext(profileDir, { headless: false });
   const page = context.pages()[0] || await context.newPage();
   await page.goto(SIGNUP_URL, { waitUntil: 'domcontentloaded' });
@@ -44,7 +46,9 @@ async function signupOne(account) {
     return;
   }
   const accounts = parseList(fs.readFileSync(listFile, 'utf8'));
-  for (const account of accounts) {
-    await signupOne(account);
+  let profileIds = [];
+  try { profileIds = JSON.parse(fs.readFileSync(path.join(__dirname, 'macro-profiles.json'), 'utf8')); } catch (e) {}
+  for (let i = 0; i < accounts.length; i++) {
+    await signupOne(accounts[i], profileIds[i]);
   }
 })();
