@@ -8,7 +8,7 @@
 <pre>marco,polo,xx@gmail.com</pre>
 <textarea id="list" placeholder="marco,polo,xx@gmail.com"></textarea>
 <p><button id="run">▶ Jalankan Macro Signup</button></p>
-<p id="status"></p>
+<p id="profiles"></p><p id="status"></p><script>const ids=JSON.parse(sessionStorage.getItem('macroProfileIds')||'[]');document.getElementById('profiles').textContent=ids.length?('Profil dicentang: '+ids.length+' profil'):'Belum ada profil dicentang di dashboard.';</script>
 </main>
 <script>
 document.getElementById('run').onclick = async () => {
@@ -17,7 +17,7 @@ document.getElementById('run').onclick = async () => {
   const status = document.getElementById('status');
   status.textContent = 'Menjalankan macro…';
   try {
-    const r = await fetch('/api/macro-signup', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({list})});
+    const r = await fetch('/api/macro-signup', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({list, profileIds: JSON.parse(sessionStorage.getItem('macroProfileIds')||'[]')})});
     const data = await r.json().catch(()=>({}));
     if(!r.ok || !data.ok) throw new Error(data.error || r.status);
     status.textContent = 'Macro jalan: browser terbuka, nama dan email terisi, Continue terklik otomatis.';
