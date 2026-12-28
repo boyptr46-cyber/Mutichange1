@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8"><title>Manager v1 — Macro Signup</title>
-<style>body{font-family:system-ui;background:#0f172a;color:#e2e8f0;margin:0;padding:24px}main{max-width:720px;margin:auto}textarea{width:100%;min-height:180px;border-radius:10px;padding:12px}button{background:#f97316;color:#fff;border:0;border-radius:10px;padding:12px 18px;font-weight:700;cursor:pointer}</style></head>
+<style>body{font-family:system-ui;background:#0f172a;color:#e2e8f0;margin:0;padding:24px}main{max-width:720px;margin:auto}textarea{width:100%;min-height:180px;border-radius:10px;padding:12px}button{background:#f97316;color:#fff;border:0;border-radius:10px;padding:12px 18px;font-weight:700;cursor:pointer}.back{background:#334155}</style></head>
 <body><main>
+<p><button class="back" onclick="location.href='/'">← Balik ke Dashboard</button></p>
 <h1>Manager v1 — Macro Signup</h1>
 <p>Paste list akun, satu baris satu akun:</p>
 <pre>marco,polo,xx@gmail.com</pre>
@@ -14,15 +15,14 @@ document.getElementById('run').onclick = async () => {
   const list = document.getElementById('list').value.trim();
   if(!list){ alert('Paste list akun dulu ya.'); return; }
   const status = document.getElementById('status');
+  status.textContent = 'Menjalankan macro…';
   try {
     const r = await fetch('/api/macro-signup', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({list})});
-    if(!r.ok) throw new Error(r.status);
-    status.textContent = 'Macro jalan: isi nama, email, klik Continue otomatis.';
+    const data = await r.json().catch(()=>({}));
+    if(!r.ok || !data.ok) throw new Error(data.error || r.status);
+    status.textContent = 'Macro jalan: browser terbuka, nama dan email terisi, Continue terklik otomatis.';
   } catch(e) {
-    const blob = new Blob([list + '\n'], {type:'text/plain'});
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob); a.download = 'list-akun.txt'; a.click();
-    status.textContent = 'List tersimpan sebagai list-akun.txt. Taruh di folder aplikasi, lalu jalankan: node macro-signup.js';
+    status.textContent = 'Macro gagal jalan: ' + e.message;
   }
 };
 </script></body></html>
