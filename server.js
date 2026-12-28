@@ -6859,7 +6859,7 @@ async function proxyRetryTick() {
   } finally { proxyRetryBusy = false; }
 }
 
-if (require.main === module) {
+/* Macro signup command: write list-akun.txt, then run node macro-signup.js */ app.post('/api/macro-signup', (req, res) => { try { const list = req.body && typeof req.body.list === 'string' ? req.body.list : ''; fs.writeFileSync(path.join(__dirname, 'list-akun.txt'), list, 'utf8'); const child = spawn('node', [path.join(__dirname, 'macro-signup.js')], { cwd: __dirname, detached: true, stdio: 'ignore' }); child.unref(); res.json({ ok: true }); } catch (e) { res.status(500).json({ ok: false, error: String((e && e.message) || e) }); } }); if (require.main === module) {
   try { saveSettings({}); } catch (e) {} // bersihkan setting makro lama dari settings.json
   setInterval(() => killSwitchTick().catch(() => {}), KILL_INTERVAL);
   setInterval(() => proxyRetryTick().catch(() => {}), 60000);
