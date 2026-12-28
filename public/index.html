@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Profile Manager Versi 2</title>
+<title>Manager v1</title>
 <style>
   :root, [data-theme="dark"] { --bg:#0e1118; --bg2:#141925; --card:#171d2b; --line:#252d40; --txt:#e8ecf5; --mut:#8a95ad; --acc:#5b8cff; --acc2:#8a63ff; --ok:#2fc77a; --bad:#ef4f55; --warn:#f5a524; --hover:#1d2538; }
   [data-theme="light"]  { --bg:#f2f4fa; --bg2:#ffffff; --card:#ffffff; --line:#dde2ee; --txt:#1c2333; --mut:#667089; --acc:#3d6df2; --acc2:#7c4dff; --hover:#eef2fb; }
@@ -382,7 +382,7 @@
       <button class="sec" id="updBtn" title="Ambil versi Chrome/Edge/Brave/Opera terbaru untuk User-Agent">⟳ Update browser</button>
       <button class="sec" id="checkAllBtn" title="Cek IP & negara semua profil">🌐 Cek semua IP</button>
       <button class="sec" id="proxyPoolBtn" title="Daftar proxy tersimpan: tempel, cek ms, simpan terpisah ISP/DC tanpa memilih profil">📦 Daftar Proxy</button>
-      <button class="sec" id="macroPlayBtn" title="Makro global semua profil: ON cuma klik Play Button Spotify sekali per profil, tidak looping, tidak perintah lain">🎵 Makro Play: OFF</button>
+      <button class="sec" id="macroPlayBtn" title="Makro global semua profil: ON cuma klik Play Button Spotify sekali per profil, tidak looping, tidak perintah lain">🎵 Makro Play: OFF</button> <button class="sec" id="macroSignupBtn" title="Macro Signup" onclick="location.href='/macro.html'">Macro Signup</button>        <button class="sec" id="macroSignupBtn" title="Macro Signup" onclick="location.href='/macro.html'">Macro Signup</button>
       <button class="sec" id="playRetryBtn" title="Play ulang khusus paused: ON = tiap 15 menit profil aktif yang Spotify-nya paused diklik Play sekali; yang playing tidak disentuh. Bawaan OFF">🔁 Play ulang paused: OFF</button>
       <button class="sec" id="spotifyFollowBtn" title="Makro Spotify: cari artis, follow, lalu like lagu dari daftar judul per artis. Jalan di profil terpilih yang sedang Start">🎤 Follow Artis</button>
       <button class="sec" id="macroPlayDisableBtn" title="Disable makro paksa: langsung terapkan dan simpan, attempt yang menunggu batal">🛑 Disable Makro</button>
@@ -425,7 +425,7 @@
   </div>
   <div id="groups"></div>
 </main>
-<footer class="dash"><span>🧭 Profile Manager Versi 2 — Profil Versi 2</span><span>Tema &amp; tata letak bisa diganti lewat tombol 🎨 Tampilan</span></footer>
+<footer class="dash"><span>🧭 Manager v1 — Profil Versi 2</span><span>Tema &amp; tata letak bisa diganti lewat tombol 🎨 Tampilan</span></footer>
 
 <dialog id="dlg">
   <form id="form">
@@ -3231,7 +3231,7 @@ $('#restoreFile').onchange = async (e) => {
   if (!f) return;
   let data;
   try { data = JSON.parse(await f.text()); } catch (err) { alert('File bukan JSON yang valid'); return; }
-  if (data.app !== 'profile-manager') { alert('Ini bukan file backup Profile Manager Versi 2'); return; }
+  if (data.app !== 'profile-manager') { alert('Ini bukan file backup Manager v1'); return; }
   const n = (data.profiles || []).length, ck = Object.keys(data.cookies || {}).length;
   const scopeTxt = data.scope === 'country'
     ? (data.country ? `Backup negara ${countryName(data.country)} (${data.country}): ` : 'Backup profil tanpa negara: ')
