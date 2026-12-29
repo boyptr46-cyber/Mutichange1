@@ -1,0 +1,1 @@
+{"manifest_version":3,"name":"Isian Otomatis","version":"1.5.0","description":"Isi form otomatis dari list nama_depan,nama_belakang,email","action":{"default_popup":"popup.html","default_title":"Isian Otomatis"},"permissions":["storage","activeTab","scripting"],"host_permissions":["<all_urls>"]}
