@@ -17,7 +17,7 @@ function parseList(text) {
 
 async function signupOne(account, profileId) {
   const profileDir = profileId
-    ? path.join(__dirname, 'profiles', String(profileId).replace(/[^a-z0-9-]/gi, '-'))
+    ? path.join(__dirname, 'data', 'profiles', String(profileId).replace(/[^a-z0-9-]/gi, '-'))
     : path.join(__dirname, 'profiles', `${account.firstName}-${account.lastName || ''}`.replace(/[^a-z0-9-]/gi, '-'));
   const context = await chromium.launchPersistentContext(profileDir, { headless: false });
   const page = context.pages()[0] || await context.newPage();
